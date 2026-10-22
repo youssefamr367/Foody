@@ -1,5 +1,5 @@
 import express from "express";
-import { env } from "../lib/config/env";
+import { env } from "./lib/config/env";
 //import {routes} from "./routes";
 //import {correlationId} from "./lib/correlation/correlationId";
 //import {errorHandler} from "./lib/error/errorHandler";
