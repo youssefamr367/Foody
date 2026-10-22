@@ -1,8 +1,8 @@
 import express from "express";
 import { env } from "./lib/config/env";
-//import {routes} from "./routes";
-//import {correlationId} from "./lib/correlation/correlationId";
-//import {errorHandler} from "./lib/error/errorHandler";
+import { routes } from "./routes";
+import { correlationId } from "./lib/correlation/correlationId";
+import { errorHandler } from "./lib/error/errorHandler";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import helmet from "helmet";
@@ -15,8 +15,8 @@ export function createApp() {
   app.set("query parser", "extended");
   app.use(express.json());
   app.use(cookieParser());
-  //app.use(correlationId);
-  //app.use('/api', routes)
-  //app.use(errorHandler);
+  app.use(correlationId);
+  app.use("/api", routes);
+  app.use(errorHandler);
   return app;
 }
