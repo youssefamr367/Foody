@@ -4,7 +4,7 @@ import {
     PaginationParams,
     FilterParams,
     applyCursorPagination
-} from "../../../lib/pagination/cursor-pagination";
+} from "../../../lib/http/pagination/cursor-pagination";
 import {db} from "../../../lib/knex/knex";
 import {RestaurantEntity} from "../entity/restaurant.entity";
 

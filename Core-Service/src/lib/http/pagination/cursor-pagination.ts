@@ -1,5 +1,5 @@
 import {Knex} from "knex";
-import {AppError} from "../error/AppError";
+import {AppError} from "../../error/AppError";
 
 export const InvalidCursorError = new AppError('Invalid cursor', 400);
 
