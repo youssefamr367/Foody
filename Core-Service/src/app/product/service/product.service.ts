@@ -167,7 +167,7 @@ export class ProductService {
           trx,
         );
         if (data.price !== undefined) {
-          await insertOutboxEvent(trx, {
+          await insertOutboxEvent(trx, {  // use rabbitmq to send the event to the queue, and then the order service will consume it and update its cache
             aggregateType: "product_branch_details",
             aggregateId: `${branchId}:${productId}`,
             eventType: EVENT_TYPES.PRODUCT_PRICE_CHANGED,
@@ -175,7 +175,7 @@ export class ProductService {
           });
         }
         if (data.stock !== undefined || data.isAvailable !== undefined) {
-          await insertOutboxEvent(trx, {
+          await insertOutboxEvent(trx, {   // use rabbitmq to send the event to the queue, and then the order service will consume it and update its cache
             aggregateType: "product_branch_details",
             aggregateId: `${branchId}:${productId}`,
             eventType: EVENT_TYPES.PRODUCT_STOCK_CHANGED,

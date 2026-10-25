@@ -107,7 +107,7 @@ export class BranchService {
         const trx = await db.transaction();
         try {
             const updated = await updateBranch(branchId, data, trx);
-            await insertOutboxEvent(trx, {
+            await insertOutboxEvent(trx, {          // use rabbitmq to send the event to the queue, and then the order service will consume it and update its cache
                 aggregateType: "restaurant_branches",
                 aggregateId: branchId,
                 eventType: EVENT_TYPES.BRANCH_UPDATED,
@@ -138,7 +138,7 @@ export class BranchService {
             const eventType = data.isActive === false
                 ? EVENT_TYPES.BRANCH_DEACTIVATED
                 : EVENT_TYPES.BRANCH_UPDATED;
-            await insertOutboxEvent(trx, {
+            await insertOutboxEvent(trx, {          // use rabbitmq to send the event to the queue, and then the order service will consume it and update its cache
                 aggregateType: "restaurant_branches",
                 aggregateId: branchId,
                 eventType,

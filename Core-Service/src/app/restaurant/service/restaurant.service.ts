@@ -158,7 +158,7 @@ export class RestaurantService {
     try {
       const updated = await updateRestaurantStatus(id, data.status, trx);
       if (data.status === "suspended") {
-        await insertOutboxEvent(trx, {
+        await insertOutboxEvent(trx, {   // use rabbitmq to send the event to the queue, and then the order service will consume it and update its cache
           aggregateType: "restaurants",
           aggregateId: id,
           eventType: EVENT_TYPES.RESTAURANT_SUSPENDED,
